@@ -1,0 +1,59 @@
+.timeline-shell { position: relative; display: flex; flex-direction: column; flex: 0 0 280px; width: 100%; min-width: 0; background: #25272d; border-top: 1px solid #393d47; color: #cbd5e1; user-select: none; }
+.timeline-resize-handle { position: absolute; z-index: 5; top: -4px; height: 8px; left: 0; right: 0; cursor: ns-resize; touch-action: none; }
+.timeline-resize-handle:hover, .timeline-resize-handle:focus-visible { background: #70e0ff55; outline: none; }
+.timeline-toolbar { height: 38px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #333640; }
+.timeline-toolbar { flex-shrink: 0; gap: 16px; }
+.timeline-summary { display: flex; min-width: 0; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; }
+.timeline-context { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.timeline-zoom-controls { display: flex; flex-shrink: 0; gap: 4px; }
+.timeline-zoom-controls button { display: flex; align-items: center; gap: 4px; height: 25px; padding: 0 8px; border: 1px solid #41454e; background: #30343d; border-radius: 5px; color: #cbd5e1; font-size: 11px; }
+.timeline-scroll { flex: 1; min-height: 0; overflow-x: auto; overflow-y: auto; }
+.timeline-content { position: relative; min-height: 100%; height: auto; padding-bottom: 12px; touch-action: none; }
+.timeline-ruler { height: 32px; border-bottom: 1px solid #343841; position: relative; pointer-events: none; }
+.timeline-ruler span { position: absolute; top: 7px; font: 10px monospace; color: #a1aab9; white-space: nowrap; }
+.timeline-ruler span::after { content: ''; position: absolute; left: 0; top: 18px; height: 6px; border-left: 1px solid #697381; }
+.timeline-track { position: relative; height: 88px; }
+.timeline-clip { position: absolute; top: 8px; height: 72px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; padding: 9px; overflow: hidden; border: 1px solid #46727d; border-radius: 6px; color: #d5f2f3; background: linear-gradient(110deg, #24454f, #32616a); background-size: cover; background-position: center; }
+.timeline-clip { height: 72px; }
+.timeline-clip.selected { outline: 2px solid #70e0ff; outline-offset: -2px; background-color: #1d3036; }
+.timeline-clip span { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; pointer-events: none; }
+.timeline-clip small { font: 10px monospace; pointer-events: none; }
+.timeline-playhead { position: absolute; top: 27px; bottom: 0; width: 1px; background: #70e0ff; pointer-events: none; }
+.timeline-playhead::before { content: ''; position: absolute; left: -4px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 7px solid #70e0ff; }
+.timeline-empty { height: 100%; display: grid; place-items: center; color: #788292; font-size: 12px; }
+
+.timeline-track-label { position: sticky; left: 0; top: 0; width: 100px; height: 100%; display: flex; align-items: center; gap: 4px; padding: 0 8px; z-index: 2; font-size: 11px; color: #a5b2c4; background: #25272d; border-right: 1px solid #363b45; }
+.timeline-track-label button { display: flex; margin-left: auto; color: inherit; padding: 3px; border-radius: 3px; }
+.timeline-track-label button:hover { background: #434957; color: white; }
+.timeline-audio-row { position: relative; border-top: 1px solid #343841; min-height: 44px; }
+.timeline-audio-row.narration { --audio: #8fb7ed; --audio-bg: #314a6b; }
+.timeline-audio-row.audio { --audio: #c2a6ff; --audio-bg: #4c3d71; }
+.timeline-audio-row .timeline-track-label { color: var(--audio); }
+.timeline-audio-clip { position: absolute; height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid color-mix(in srgb, var(--audio), transparent 45%); border-radius: 5px; background: var(--audio-bg); color: var(--audio); overflow: hidden; text-align: left; }
+.timeline-audio-clip:hover, .timeline-audio-clip:focus-visible { outline: 1px solid var(--audio); outline-offset: -1px; filter: brightness(1.15); }
+.timeline-audio-clip svg { flex-shrink: 0; }
+.timeline-audio-clip span { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.timeline-audio-clip small { margin-left: auto; white-space: nowrap; font-size: 10px; opacity: .8; }
+.timeline-audio-empty { position: absolute; left: 124px; top: 13px; font-size: 11px; color: #687384; pointer-events: none; }
+.timeline-zoom-controls button:disabled, .timeline-track-label button:disabled { opacity: .4; cursor: default; }
+.timeline-audio-notice { display: flex; justify-content: space-between; padding: 6px 16px; font-size: 11px; color: #b9cae2; background: #303947; }
+.audio-track-dialog { margin: auto; max-height: calc(100vh - 48px); overflow-y: auto; width: 380px; max-width: 90vw; border: 1px solid #4b5260; border-radius: 12px; background: #272b33; color: #dbe3ef; padding: 20px; box-shadow: 0 20px 70px #0008; }
+.audio-track-dialog::backdrop { background: #0007; }
+.audio-track-dialog header, .audio-track-dialog footer { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.audio-track-dialog header { margin-bottom: 18px; }
+.audio-track-dialog label { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; margin: 12px 0; }
+.audio-track-dialog input[type=number], .audio-track-dialog select { width: 160px; border: 1px solid #4d5665; border-radius: 5px; padding: 6px; background: #1e2229; color: #dbe3ef; }
+.audio-track-dialog input[type=range] { width: 160px; accent-color: #9c9bfa; }
+.audio-track-dialog .audio-loop { justify-content: flex-start; }
+.audio-dialog-hint { font-size: 11px; color: #9da9bb; line-height: 1.7; margin: 14px 0; }
+.audio-dialog-title { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b8a3ed; }
+.audio-dialog-error { color: #f8a5a5; font-size: 12px; }
+.audio-track-dialog footer { margin-top: 18px; justify-content: flex-end; }
+.audio-track-dialog footer button { font-size: 12px; padding: 7px 10px; border-radius: 5px; background: #3c4350; }
+.audio-track-dialog footer .audio-save { background: #6d5bd0; color: white; }
+.audio-track-dialog footer .audio-remove { margin-right: auto; background: transparent; color: #f4a4a4; padding-left: 0; }
+.audio-track-dialog button:disabled { opacity: .5; }
+.audio-playback-error { position: absolute; z-index: 3; top: 8px; left: 16px; font-size: 11px; color: #ffc1a6; background: #302822; padding: 5px 8px; border-radius: 4px; }
+
+.timeline-track-label span { white-space: nowrap; }
+.timeline-track-label svg, .timeline-track-label button { flex-shrink: 0; }

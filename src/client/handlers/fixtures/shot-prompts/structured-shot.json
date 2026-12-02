@@ -1,0 +1,22 @@
+{
+  "image_prompt": "[李雷]站在[火星基地]外，清晨光线，凝视远方，银色宇航服反射晨光",
+  "video_prompt": "轻微呼吸，风吹动衣服，红色尘土缓慢飘过",
+  "shot_size": "medium",
+  "camera_angle": "eye_level",
+  "camera_motion": "push_in",
+  "subject_action": "李雷站立不动，目光坚定地望向地平线",
+  "scene_action": "晨光从火星基地圆顶边缘扫过，尘土低速飘扬",
+  "transition": "cut",
+  "mood": "克制、孤独但有希望",
+  "continuity_notes": [
+    "延续上一镜头的银色宇航服和清晨时间",
+    "角色位置保持在基地外侧入口前"
+  ],
+  "reference_images": [
+    "assets/characters/li_lei.png",
+    "assets/locations/mars_base.png"
+  ],
+  "duration": 5,
+  "ratio": "16:9",
+  "resolution": "1080p"
+}

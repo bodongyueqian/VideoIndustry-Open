@@ -1,0 +1,66 @@
+.desktop-window {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--app-bg, #1a1a1a);
+}
+
+.desktop-title-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 100%;
+  background: inherit;
+  -webkit-app-region: drag;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.desktop-window.has-project .desktop-title-bar {
+  padding-left: 320px;
+  background: linear-gradient(to right, #25272d 0, #25272d 320px, var(--app-bg) 320px);
+}
+
+.desktop-project-title {
+  max-width: calc(100% - 240px);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #a1a8b4;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+/* Native fullscreen hides the traffic lights: the sidebar starts at the top,
+   while the centered project name stays above the preview column. */
+.desktop-window.is-fullscreen .desktop-title-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 38px;
+  z-index: 10;
+  background: transparent;
+  pointer-events: none;
+  -webkit-app-region: no-drag;
+}
+.desktop-window.is-fullscreen .project-preview { padding-top: 38px; }
+.desktop-window.is-fullscreen .preview-body,
+.desktop-window.is-fullscreen .asset-preview-body { padding-top: 24px; }
+
+.desktop-window-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Existing full-screen routes fill the space below the native controls. */
+.desktop-window-content > * {
+  height: 100%;
+  min-height: 0;
+}
